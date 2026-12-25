@@ -15,7 +15,8 @@ Kurulum gerekmez. `index.html` dosyasını tarayıcıda açın.
 
 ## Yapılacaklar
 
-- [ ] 8 ürün fotoğrafını ve atölye fotoğrafını ekle
+- [x] 8 ürün fotoğrafını ekle
+- [ ] Atölye fotoğrafını ekle
 - [ ] `[ARZU'NUN KENDİ CÜMLELERİ]`, `[TARİH]` ve `[TARİF ADI]` alanlarını doldur
 - [ ] Örülebilen renkleri Arzu'yla kesinleştir (`js/main.js`)
 - [ ] "Haber ver" formunu bir e-posta servisine bağla
