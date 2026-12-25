@@ -47,29 +47,27 @@
     <div class="brand">iris handmade atelier</div>
     <nav aria-label="Ana menü">
       <a href="#urunler">Ürünler</a>
-      <a href="#tarifler">PDF tarifler</a>
+      <a href="#renk-secici">Renk seç</a>
       <a href="#siparis">Ön sipariş</a>
+      <a href="#tarifler">PDF tarifler</a>
       <a href="#hikaye">Hikâye</a>
       <a class="accent" lang="en" href="https://irishandmadeatelier.etsy.com">Shop in English</a>
     </nav>
   </header>
 
-  <section class="wrap picker" id="renk-secici">
-    <div class="picker-text">
-      <h1>Kendi mantar evinin renklerini seç</h1>
-      <p class="lead">Kadife iple, tek tek elde örülen mantar ev çanta. Şapkasını, kapısını ve askısını sen seç, Arzu senin için örsün.</p>
-      <div class="groups" id="gruplar"><!-- js/main.js doldurur --></div>
+  <section class="wrap intro">
+    <div class="intro-text">
+      <h1>Renkli, yumuşak, el örgüsü bir dünya</h1>
+      <p class="lead">Mantar ev çantalar, çiçekli küpeler, gökkuşakları. Hepsi Arzu'nun atölyesinde elde örülüyor.</p>
       <div class="row">
-        <a class="btn btn-yellow" href="https://www.shopier.com/irishandmadeatelier/52733082">Shopier'de ön sipariş ver</a>
-        <div class="price">2.250 TL</div>
-      </div>
-      <div class="row note">
-        <span>Renk notun: <span id="renk-notu">şapka kırmızı, kapı kahve, askı krem</span></span>
-        <button type="button" class="linkish" id="kopyala">Notu kopyala</button>
+        <a class="btn btn-yellow" href="#urunler">Ürünlere bak</a>
+        <a class="btn btn-line" href="#renk-secici">Çantanın renklerini seç</a>
       </div>
     </div>
-    <div class="picker-art">
-      <svg id="canta" class="bag" viewBox="0 0 400 560" role="img" aria-label="Seçtiğin renklerle mantar ev çanta çizimi"><use href="#mantar-ev"/></svg>
+    <div class="intro-photos">
+      <img src="img/mantar-canta-orta.jpg" alt="Boyundan asılmış, kırmızı benekli şapkalı mantar ev çanta">
+      <img src="img/gokkusagi.jpg" alt="Gökyüzüne doğru tutulan örgü gökkuşağı" style="object-position:62% 50%">
+      <img src="img/aycicegi-kupe.jpg" alt="Elde tutulan bir çift örgü ayçiçeği küpe" style="object-position:40% 50%">
     </div>
   </section>
 </div>
@@ -126,6 +124,53 @@
     </div>
   </section>
 
+  <section class="band-green" id="renk-secici">
+    <div class="wrap picker">
+    <div class="picker-text">
+      <h2>Kendi mantar evinin renklerini seç</h2>
+      <p class="lead">Kadife iple, tek tek elde örülen mantar ev çanta. Şapkasını, kapısını ve askısını sen seç, Arzu senin için örsün.</p>
+      <div class="groups" id="gruplar"><!-- js/main.js doldurur --></div>
+      <div class="row">
+        <a class="btn btn-yellow" href="https://www.shopier.com/irishandmadeatelier/52733082">Shopier'de ön sipariş ver</a>
+        <div class="price">2.250 TL</div>
+      </div>
+      <div class="row note">
+        <span>Renk notun: <span id="renk-notu">şapka kırmızı, kapı kahve, askı krem</span></span>
+        <button type="button" class="linkish" id="kopyala">Notu kopyala</button>
+      </div>
+    </div>
+    <div class="picker-art">
+      <svg id="canta" class="bag" viewBox="0 0 400 560" role="img" aria-label="Seçtiğin renklerle mantar ev çanta çizimi"><use href="#mantar-ev"/></svg>
+    </div>
+    </div>
+  </section>
+  <div class="scallop scallop-green" aria-hidden="true"></div>
+
+  <section class="wrap order" id="siparis">
+    <div class="steps">
+      <h2>Ön sipariş nasıl işliyor?</h2>
+      <ol>
+        <li><div><strong>Renklerini seç, notunu kopyala.</strong><br><a href="#renk-secici">Yukarıdaki</a> mantar evde istediğin renkleri dene.</div></li>
+        <li><div><strong>Ödemeyi Shopier'de yap.</strong><br>Sonra renk notunu <a href="https://www.instagram.com/irishandmadeatelier">Instagram'dan</a> gönder.</div></li>
+        <li><div><strong>Çantan örülsün, kargoya verilsin.</strong><br>5.000 TL ve üzeri siparişlerde kargo ücretsiz.</div></li>
+      </ol>
+    </div>
+    <div class="card-yellow">
+      <div>
+        <div class="label">Şimdi sipariş verirsen tahmini kargo</div>
+        <div class="date">[TARİH]</div>
+      </div>
+      <!-- YAPILACAK: e-posta servisine bağla, aydınlatma metni sayfasını ekle -->
+      <form id="haber-ver">
+        <label class="label" for="eposta">Yeni ürün ve tarif çıkınca haber ver</label>
+        <input id="eposta" type="email" required autocomplete="email" placeholder="E-posta adresin">
+        <label class="consent"><input type="checkbox" required><span>Aydınlatma metnini okudum, e-posta almayı kabul ediyorum.</span></label>
+        <button type="submit">Haber ver</button>
+        <div role="status" id="form-durum"></div>
+      </form>
+    </div>
+  </section>
+
   <section class="band-blue" id="tarifler">
     <div class="wrap split">
       <div class="cover">
@@ -146,31 +191,6 @@
         </div>
         <p class="next">Sıradaki tarif: [TARİF ADI]</p>
       </div>
-    </div>
-  </section>
-
-  <section class="wrap order" id="siparis">
-    <div class="steps">
-      <h2>Ön sipariş nasıl işliyor?</h2>
-      <ol>
-        <li><div><strong>Renklerini seç, notunu kopyala.</strong><br><a href="#renk-secici">Sayfanın başındaki</a> mantar evde istediğin renkleri dene.</div></li>
-        <li><div><strong>Ödemeyi Shopier'de yap.</strong><br>Sonra renk notunu <a href="https://www.instagram.com/irishandmadeatelier">Instagram'dan</a> gönder.</div></li>
-        <li><div><strong>Çantan örülsün, kargoya verilsin.</strong><br>5.000 TL ve üzeri siparişlerde kargo ücretsiz.</div></li>
-      </ol>
-    </div>
-    <div class="card-yellow">
-      <div>
-        <div class="label">Şimdi sipariş verirsen tahmini kargo</div>
-        <div class="date">[TARİH]</div>
-      </div>
-      <!-- YAPILACAK: e-posta servisine bağla, aydınlatma metni sayfasını ekle -->
-      <form id="haber-ver">
-        <label class="label" for="eposta">Yeni ürün ve tarif çıkınca haber ver</label>
-        <input id="eposta" type="email" required autocomplete="email" placeholder="E-posta adresin">
-        <label class="consent"><input type="checkbox" required><span>Aydınlatma metnini okudum, e-posta almayı kabul ediyorum.</span></label>
-        <button type="submit">Haber ver</button>
-        <div role="status" id="form-durum"></div>
-      </form>
     </div>
   </section>
 
