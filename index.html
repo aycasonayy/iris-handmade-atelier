@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iris Handmade Atelier | El örgüsü mantar ev çantalar</title>
+<meta name="description" content="Elde örülen mantar ev çantalar, takılar ve PDF örgü tarifleri. Renklerini seç, Shopier'den ön sipariş ver.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Grandstander:wght@600;700;800&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/main.js" defer></script>
+</head>
+<body>
+
+<!-- Mantar ev çizimi: renkler --cap, --door, --strap, --dots değişkenlerinden gelir -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="ilmek" width="16" height="13" patternUnits="userSpaceOnUse">
+      <path d="M1 2 L8 10 L15 2" fill="none" stroke="#1b1b1b" stroke-opacity=".17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M1 -1 L8 7 L15 -1" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </pattern>
+    <symbol id="mantar-ev" viewBox="0 0 400 560">
+      <path d="M92 262 C20 120 90 18 200 18 C310 18 380 120 308 262" fill="none" style="stroke:var(--strap)" stroke-width="19" stroke-linecap="round"/>
+      <path d="M92 262 C20 120 90 18 200 18 C310 18 380 120 308 262" fill="none" stroke="#1b1b1b" stroke-opacity=".2" stroke-width="19" stroke-dasharray="3 10"/>
+      <path d="M102 300 H298 L314 508 Q315 526 297 526 H103 Q85 526 86 508 Z" fill="#FBF6EA"/>
+      <path d="M102 300 H298 L314 508 Q315 526 297 526 H103 Q85 526 86 508 Z" fill="url(#ilmek)"/>
+      <path d="M148 526 V446 Q148 398 192 398 Q236 398 236 446 V526 Z" style="fill:var(--door)"/>
+      <path d="M148 526 V446 Q148 398 192 398 Q236 398 236 446 V526 Z" fill="url(#ilmek)"/>
+      <circle cx="222" cy="468" r="7" fill="#F2B632"/>
+      <circle cx="272" cy="414" r="27" fill="#FBF6EA" stroke="#2E8FC4" stroke-width="11"/>
+      <path d="M272 388 V440 M246 414 H298" stroke="#2E8FC4" stroke-width="8"/>
+      <path d="M44 322 C32 214 104 142 200 142 C296 142 368 214 356 322 Q354 340 336 338 C250 322 150 322 64 338 Q46 340 44 322 Z" style="fill:var(--cap)"/>
+      <path d="M44 322 C32 214 104 142 200 142 C296 142 368 214 356 322 Q354 340 336 338 C250 322 150 322 64 338 Q46 340 44 322 Z" fill="url(#ilmek)"/>
+      <g style="fill:var(--dots)">
+        <circle cx="196" cy="180" r="18"/><circle cx="124" cy="226" r="20"/><circle cx="218" cy="250" r="23"/><circle cx="296" cy="222" r="18"/><circle cx="96" cy="294" r="17"/><circle cx="306" cy="292" r="19"/>
+      </g>
+      <path d="M82 528 L74 482 M98 530 L98 470 M115 530 L124 484 M132 530 L141 496 M252 530 L246 494 M268 530 L270 480 M285 530 L294 474 M302 530 L316 488 M318 528 L332 502" fill="none" stroke="#1F7A55" stroke-width="12" stroke-linecap="round"/>
+      <g fill="#D6336C"><circle cx="98" cy="452" r="10"/><circle cx="86" cy="462" r="10"/><circle cx="110" cy="462" r="10"/><circle cx="91" cy="474" r="10"/><circle cx="105" cy="474" r="10"/></g>
+      <circle cx="98" cy="464" r="7" fill="#F2B632"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="hero">
+  <header class="wrap topbar">
+    <div class="brand">iris handmade atelier</div>
+    <nav aria-label="Ana menü">
+      <a href="#urunler">Ürünler</a>
+      <a href="#tarifler">PDF tarifler</a>
+      <a href="#siparis">Ön sipariş</a>
+      <a href="#hikaye">Hikâye</a>
+      <a class="accent" lang="en" href="https://irishandmadeatelier.etsy.com">Shop in English</a>
+    </nav>
+  </header>
+
+  <section class="wrap picker" id="renk-secici">
+    <div class="picker-text">
+      <h1>Kendi mantar evinin renklerini seç</h1>
+      <p class="lead">Kadife iple, tek tek elde örülen mantar ev çanta. Şapkasını, kapısını ve askısını sen seç, Arzu senin için örsün.</p>
+      <div class="groups" id="gruplar"><!-- js/main.js doldurur --></div>
+      <div class="row">
+        <a class="btn btn-yellow" href="https://www.shopier.com/irishandmadeatelier/52733082">Shopier'de ön sipariş ver</a>
+        <div class="price">2.250 TL</div>
+      </div>
+      <div class="row note">
+        <span>Renk notun: <span id="renk-notu">şapka kırmızı, kapı kahve, askı krem</span></span>
+        <button type="button" class="linkish" id="kopyala">Notu kopyala</button>
+      </div>
+    </div>
+    <div class="picker-art">
+      <svg id="canta" class="bag" viewBox="0 0 400 560" role="img" aria-label="Seçtiğin renklerle mantar ev çanta çizimi"><use href="#mantar-ev"/></svg>
+    </div>
+  </section>
+</div>
+<div class="scallop scallop-green" aria-hidden="true"></div>
+
+<main>
+  <section class="wrap products" id="urunler">
+    <div class="section-head">
+      <h2>Atölyeden çıkanlar</h2>
+      <a href="https://www.shopier.com/irishandmadeatelier">Bütün ürünleri Shopier'de gör</a>
+    </div>
+    <!-- Fotoğraf eklemek için: <div class="photo ..."> yerine <img class="photo" src="img/dosya.jpg" alt="..."> -->
+    <div class="grid">
+      <article>
+        <div class="photo pink">Büyük boy çanta fotoğrafı</div>
+        <h3>Mantar Çanta Büyük Boy</h3><p>5.200 TL, ön sipariş</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/49063864" aria-label="Mantar Çanta Büyük Boy, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo green">Orta boy çanta fotoğrafı</div>
+        <h3>Mantar Çanta Orta Boy</h3><p>3.600 TL, ön sipariş</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/29698941" aria-label="Mantar Çanta Orta Boy, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo blue">Telefon çantası fotoğrafı</div>
+        <h3>Mantar Telefon Çantası</h3><p>2.400 TL, ön sipariş</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/48450386" aria-label="Mantar Telefon Çantası, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo yellow">Ayçiçeği küpe fotoğrafı</div>
+        <h3>Ayçiçeği Küpe</h3><p>2.200 TL, <strong>son ürün</strong></p>
+        <a href="https://www.shopier.com/irishandmadeatelier/39706693" aria-label="Ayçiçeği Küpe, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo blue">Van Gogh broş fotoğrafı</div>
+        <h3>Van Gogh Broş</h3><p>1.800 TL</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/35484803" aria-label="Van Gogh Broş, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo yellow">Nergis küpe fotoğrafı</div>
+        <h3>Nergis Küpe</h3><p>2.000 TL</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/17314318" aria-label="Nergis Küpe, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo pink">Papatya taç fotoğrafı</div>
+        <h3>Papatya Taç</h3><p>1.800 TL</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/11070940" aria-label="Papatya Taç, Shopier'de satın al">Satın al</a>
+      </article>
+      <article>
+        <div class="photo green">Gökkuşağı fotoğrafı</div>
+        <h3>Gökkuşağı</h3><p>1.200 TL</p>
+        <a href="https://www.shopier.com/irishandmadeatelier/10962408" aria-label="Gökkuşağı, Shopier'de satın al">Satın al</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-blue" id="tarifler">
+    <div class="wrap split">
+      <div class="cover">
+        <div class="cover-title">Mantar Ev Çanta<br>PDF Tarif</div>
+        <div class="cover-bags" aria-hidden="true">
+          <svg class="bag" viewBox="0 0 400 560" style="--cap:#E3A21A;--door:#C8142F;--strap:#2E8FC4"><use href="#mantar-ev"/></svg>
+          <svg class="bag" viewBox="0 0 400 560" style="--cap:#7A4FA8;--door:#E3A21A;--strap:#E0538A;--dots:#F5C04A"><use href="#mantar-ev"/></svg>
+          <svg class="bag" viewBox="0 0 400 560" style="--door:#7A4FA8"><use href="#mantar-ev"/></svg>
+        </div>
+      </div>
+      <div class="stack">
+        <h2>Ya da kendin ör</h2>
+        <p class="lead">Mantar ev çantanın video destekli tarifi. Dijital bir dosyadır, kargo beklemezsin.</p>
+        <div class="price">249 TL</div>
+        <div class="row">
+          <a class="btn btn-red" href="https://www.shopier.com/irishandmadeatelier/52707918">Tarifi Shopier'den al</a>
+          <a lang="en" href="https://irishandmadeatelier.etsy.com">English pattern on Etsy</a>
+        </div>
+        <p class="next">Sıradaki tarif: [TARİF ADI]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap order" id="siparis">
+    <div class="steps">
+      <h2>Ön sipariş nasıl işliyor?</h2>
+      <ol>
+        <li><div><strong>Renklerini seç, notunu kopyala.</strong><br><a href="#renk-secici">Sayfanın başındaki</a> mantar evde istediğin renkleri dene.</div></li>
+        <li><div><strong>Ödemeyi Shopier'de yap.</strong><br>Sonra renk notunu <a href="https://www.instagram.com/irishandmadeatelier">Instagram'dan</a> gönder.</div></li>
+        <li><div><strong>Çantan örülsün, kargoya verilsin.</strong><br>5.000 TL ve üzeri siparişlerde kargo ücretsiz.</div></li>
+      </ol>
+    </div>
+    <div class="card-yellow">
+      <div>
+        <div class="label">Şimdi sipariş verirsen tahmini kargo</div>
+        <div class="date">[TARİH]</div>
+      </div>
+      <!-- YAPILACAK: e-posta servisine bağla, aydınlatma metni sayfasını ekle -->
+      <form id="haber-ver">
+        <label class="label" for="eposta">Yeni ürün ve tarif çıkınca haber ver</label>
+        <input id="eposta" type="email" required autocomplete="email" placeholder="E-posta adresin">
+        <label class="consent"><input type="checkbox" required><span>Aydınlatma metnini okudum, e-posta almayı kabul ediyorum.</span></label>
+        <button type="submit">Haber ver</button>
+        <div role="status" id="form-durum"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="band-pink" id="hikaye">
+    <div class="wrap split story">
+      <div class="stack">
+        <h2>Merhaba, ben Arzu</h2>
+        <p class="lead">Tığ ve şişle renkli, yumuşak bir dünya örüyorum. Mantar evler, çiçekler, gökkuşakları hep bu atölyeden çıkıyor.</p>
+        <p class="lead">[ARZU'NUN KENDİ CÜMLELERİ: örmeye nasıl başladı, ilk mantar ev nasıl doğdu?]</p>
+        <div class="row social">
+          <a href="https://www.instagram.com/irishandmadeatelier">Instagram</a>
+          <a href="https://youtube.com/@irishandmadeatelier">YouTube</a>
+          <a href="https://pin.it/2864X6l76">Pinterest</a>
+        </div>
+      </div>
+      <div class="photo square">Arzu ve atölye fotoğrafı</div>
+    </div>
+  </section>
+</main>
+
+<div class="foot">
+  <div class="scallop scallop-pink" aria-hidden="true"></div>
+  <footer class="wrap">
+    <div class="brand">iris handmade atelier</div>
+    <div>Ödeme ve sipariş takibi Shopier üzerinden yapılır.</div>
+    <a href="mailto:irishandmadeatelier@gmail.com">irishandmadeatelier@gmail.com</a>
+  </footer>
+</div>
+</body>
+</html>
