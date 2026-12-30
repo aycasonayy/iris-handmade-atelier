@@ -36,12 +36,22 @@ a:hover { color: #A80F26; }
 
 /* Üst bölüm ve renk seçici */
 .hero, .band-green { background: var(--forest); color: var(--paper); }
+/* Girişteki akşam göğü ve mantar köyü. En öndeki tepe --forest rengindedir, fisto kenarla birleşir. */
+.hero-koy { background: url(../img/koy.svg) center bottom / max(100%, 1400px) auto no-repeat, radial-gradient(60% 70% at 72% 45%, #47795F, transparent) no-repeat, linear-gradient(#1B382A, #356350); }
+/* Yıldızlar: biri sabit, biri hafifçe göz kırpan iki katman */
+.hero, .band-green { position: relative; isolation: isolate; }
+.hero::before, .hero::after, .band-green::before, .band-green::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: url(../img/yildiz-1.svg) center top / 700px 420px; }
+.hero::after, .band-green::after { background-image: url(../img/yildiz-2.svg); }
+.hero-koy::before, .hero-koy::after, .band-green::before, .band-green::after { mask-image: linear-gradient(transparent 70px, #000 120px, #000 35%, transparent calc(100% - 200px)); }
+.band-green { background: url(../img/tepe.svg) center bottom / max(100%, 1200px) auto no-repeat, linear-gradient(#1B382A, #315E49); }
+@media (prefers-reduced-motion: no-preference) { .hero::after, .band-green::after { animation: yildiz 3.5s ease-in-out infinite alternate; } }
+@keyframes yildiz { from { opacity: .25; } }
 .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding-block: 20px; }
 .topbar nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-weight: 600; }
 .topbar a { color: var(--paper); text-decoration: none; padding: 10px 0; }
 .topbar a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .topbar .accent { color: var(--yellow); }
-.intro { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-block: 32px 72px; }
+.intro { display: flex; flex-wrap: wrap; align-items: center; gap: 40px 64px; padding-block: 32px 28px; }
 .intro-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
 .intro-photos { flex: 1 1 460px; min-width: 0; display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 1fr 1fr; gap: 16px; aspect-ratio: 1.08; }
 .intro-photos img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; border-radius: 24px; }
@@ -56,10 +66,39 @@ a:hover { color: #A80F26; }
 .group-label { width: 136px; font-weight: 600; }
 .group-label span { font-weight: 400; }
 .swatches { display: flex; flex-wrap: wrap; gap: 8px; max-width: 304px; }
-.swatch { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 4px solid var(--forest); cursor: pointer; }
+.swatch { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 4px solid transparent; background-clip: padding-box !important; cursor: pointer; }
 .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--yellow); }
 .note { font-size: 16px; gap: 4px 16px; }
 .linkish { min-height: 44px; padding: 0; border: 0; background: none; color: var(--yellow); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* Kedi: pati atar, yumak ipini açarak yuvarlanır, kedi ipi çekip geri getirir */
+.kedi-sahne { --kedi: 190px; --top: 58px; --tur: 5turn; --sure: 9s; --yol: calc(100cqw - var(--kedi) * .82 - var(--top)); container-type: inline-size; position: relative; height: calc(var(--kedi) * .954); }
+.kedi, .kedi-ip, .kedi-yumak { position: absolute; bottom: 0; }
+.kedi { left: 0; width: var(--kedi); aspect-ratio: 260 / 248; }
+.kedi img, .kedi-kafa { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kedi-kirp { opacity: 0; }
+.kedi-yumak { left: calc(var(--kedi) * .8); width: var(--top); height: var(--top); }
+/* Gölge ve ışık yumakla dönmez, yerinde kalır */
+.kedi-yumak::before { content: ""; position: absolute; inset: 88% -6% -6%; border-radius: 50%; background: rgb(8 24 16 / .5); filter: blur(3px); }
+.kedi-yumak::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 34% 26%, rgb(255 225 225 / .5), transparent 34%), radial-gradient(circle at 40% 34%, transparent 45%, rgb(50 0 12 / .6)); }
+.kedi-yumak img { position: relative; display: block; width: 100%; }
+.kedi-ip { left: calc(var(--kedi) * .7); width: calc(var(--yol) + var(--kedi) * .1 + var(--top) * .5); height: 12px; background: url(../img/kedi/ip.svg) repeat-x left bottom / 103px 12px; clip-path: inset(0 100% 0 0); }
+@media (prefers-reduced-motion: no-preference) {
+  .kedi-yumak { animation: yumak-git var(--sure) infinite; }
+  .kedi-yumak img { animation: yumak-don var(--sure) infinite; }
+  .kedi-ip { animation: ip-ac var(--sure) infinite; }
+  .kedi-pati { transform-origin: 66.2% 60.5%; animation: pati var(--sure) infinite; }
+  .kedi-kafa { transform-origin: 57.7% 40.3%; animation: kafa var(--sure) ease-in-out infinite; }
+  .kedi-kirp { animation: kirp 4.3s infinite; }
+  .kedi-kuyruk { transform-origin: 28.5% 94.4%; animation: kuyruk 2.2s ease-in-out infinite alternate; }
+}
+@keyframes yumak-git { 0%, 12% { transform: none; animation-timing-function: cubic-bezier(.12, .6, .3, 1); } 48%, 58% { transform: translateX(var(--yol)); animation-timing-function: ease-in-out; } 92%, 100% { transform: none; } }
+@keyframes yumak-don { 0%, 12% { transform: none; animation-timing-function: cubic-bezier(.12, .6, .3, 1); } 48%, 58% { transform: rotate(var(--tur)); animation-timing-function: ease-in-out; } 92%, 100% { transform: none; } }
+@keyframes ip-ac { 0%, 12% { clip-path: inset(0 100% 0 0); animation-timing-function: cubic-bezier(.12, .6, .3, 1); } 48%, 58% { clip-path: inset(0); animation-timing-function: ease-in-out; } 92%, 100% { clip-path: inset(0 100% 0 0); } }
+@keyframes pati { 0%, 4% { transform: none; } 9% { transform: rotate(28deg); } 12% { transform: rotate(-52deg); } 18%, 56% { transform: none; } 61%, 69%, 77%, 85% { transform: rotate(-30deg); } 65%, 73%, 81%, 90%, 100% { transform: none; } }
+@keyframes kafa { 0%, 6% { transform: rotate(4deg); } 14%, 20% { transform: rotate(-3deg); } 48%, 58% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } 100% { transform: rotate(4deg); } }
+@keyframes kirp { 0%, 95.5%, 99.5%, 100% { opacity: 0; } 96%, 99% { opacity: 1; } }
+@keyframes kuyruk { from { transform: rotate(-3deg); } to { transform: rotate(9deg); } }
 
 /* Tığ işi fisto kenar */
 .scallop { height: 24px; position: relative; top: -1px; background-size: 48px 24px; background-repeat: repeat-x; }
@@ -69,6 +108,7 @@ a:hover { color: #A80F26; }
 /* Ürünler */
 .products { padding-block: 72px 96px; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 32px; margin-bottom: 36px; }
+.section-head h2::after, .legal h1::after { content: ""; display: inline-block; width: 129px; height: 36px; margin-left: 18px; vertical-align: middle; background: url(../img/pati-izi.svg) center / contain no-repeat; }
 .section-head a { font-weight: 600; padding: 10px 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 40px 24px; }
 .grid article { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
@@ -82,7 +122,7 @@ a:hover { color: #A80F26; }
 .photo.square { flex: 1 1 340px; aspect-ratio: 1; border-radius: 24px; background: #FBE6E7; margin: 0; }
 
 /* PDF tarifler */
-.band-blue { background: var(--blue); }
+.band-blue { background: url(../img/bulut.svg) center 12px / max(100%, 1200px) auto no-repeat, linear-gradient(#A9D3E8, #D3E9F3); }
 .cover { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; padding: 36px 28px 28px; border-radius: 24px; background: #4A6741; }
 .cover-title { font: 700 clamp(26px, 3vw, 38px)/1.1 var(--display); color: #FBF6EA; text-align: center; }
 .cover-bags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -95,6 +135,9 @@ a:hover { color: #A80F26; }
 .steps li { display: flex; gap: 20px; counter-increment: adim; }
 .steps li::before { content: counter(adim); flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--red); color: #fff; font: 800 24px/52px var(--display); text-align: center; }
 .card-yellow { flex: 1 1 340px; min-width: 0; align-self: flex-start; display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 24px; background: var(--yellow); }
+.card-yellow { position: relative; }
+/* Kartın üstünden bakan kedi */
+.card-yellow::before { content: ""; position: absolute; right: 28px; bottom: calc(100% - 9px); width: 116px; aspect-ratio: 116 / 92; background: url(../img/kedi/bakan.svg) center / contain no-repeat; }
 .label { font-weight: 600; }
 .date { font: 800 36px/1.2 var(--display); }
 form { display: flex; flex-direction: column; gap: 12px; padding-top: 20px; border-top: 2px dashed var(--ink); }
@@ -111,7 +154,8 @@ form button { min-height: 50px; border: 0; border-radius: 999px; background: var
 .legal .draft { padding: 16px 20px; border-radius: 16px; background: var(--yellow); }
 
 /* Hikâye ve alt bölüm */
-.band-pink { background: var(--pink); }
+.band-pink { background: url(../img/bahce.svg) center bottom / max(100%, 1200px) auto no-repeat, linear-gradient(#FADFDF, var(--pink)); }
+.band-pink .split { padding-bottom: 150px; }
 .story { flex-wrap: wrap-reverse; }
 .social { gap: 0 28px; font-weight: 600; }
 .social a { padding: 10px 0; }
@@ -121,10 +165,13 @@ form button { min-height: 50px; border: 0; border-radius: 999px; background: var
 
 @media (max-width: 600px) {
   .split { padding-block: 64px; }
-  .order { padding-block: 72px; }
+  .order { padding-block: 72px; row-gap: 116px; }
+  .band-pink .split { padding-bottom: 120px; }
   .stack, .cover, .steps, .card-yellow, .picker-text, .picker-art, .photo.square { flex-basis: 100%; }
   /* Çanta, renk düğmelerinin hemen üstünde dursun */
-  .intro { gap: 32px; padding-block: 16px 48px; }
+  .hero-koy { background-size: 1000px auto, auto, auto; }
+  .intro { gap: 32px; padding-block: 16px 28px; }
+  .kedi-sahne { --kedi: 156px; --top: 46px; --tur: 1.2turn; }
   .intro-text { gap: 20px; }
   .intro-text, .intro-photos { flex-basis: 100%; }
   .intro-photos { gap: 10px; }
