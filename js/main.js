@@ -1,19 +1,21 @@
 // Renk seçici: renk eklemek veya çıkarmak için RENKLER ve PARCALAR listelerini düzenleyin.
 const RENKLER = {
-  'kırmızı': '#C8142F', 'hardal': '#E3A21A', 'mor': '#7A4FA8', 'yeşil': '#1F8A62',
-  'pembe': '#E0538A', 'mavi': '#2E8FC4', 'kahve': '#A9743F', 'krem': '#FBF6EA'
+  'kırmızı': '#C8142F', 'turuncu': '#EE7A2B', 'hardal': '#E3A21A', 'sarı': '#F7D84A',
+  'yeşil': '#1F8A62', 'turkuaz': '#2BB5B0', 'mavi': '#2E8FC4', 'lacivert': '#2F4699',
+  'mor': '#7A4FA8', 'pembe': '#E0538A', 'kahve': '#A9743F', 'krem': '#FBF6EA'
 };
 
+// Her parça bütün renklerde örülebilir. "ilk", sayfa açıldığında seçili gelen renktir.
 const PARCALAR = [
-  { ad: 'Şapka', degisken: '--cap', renkler: ['kırmızı', 'hardal', 'mor', 'yeşil', 'pembe', 'krem'] },
-  { ad: 'Kapı', degisken: '--door', renkler: ['kahve', 'kırmızı', 'mor', 'mavi', 'pembe', 'hardal'] },
-  { ad: 'Askı', degisken: '--strap', renkler: ['krem', 'kırmızı', 'mavi', 'pembe', 'hardal', 'yeşil'] }
+  { ad: 'Şapka', degisken: '--cap', ilk: 'kırmızı' },
+  { ad: 'Kapı', degisken: '--door', ilk: 'kahve' },
+  { ad: 'Askı', degisken: '--strap', ilk: 'krem' }
 ];
 
 const canta = document.getElementById('canta');
 const notAlani = document.getElementById('renk-notu');
 const kopyala = document.getElementById('kopyala');
-const secim = PARCALAR.map((p) => p.renkler[0]);
+const secim = PARCALAR.map((p) => p.ilk);
 
 function notMetni() {
   return PARCALAR.map((p, i) => p.ad.toLocaleLowerCase('tr') + ' ' + secim[i]).join(', ');
@@ -21,8 +23,8 @@ function notMetni() {
 
 function guncelle() {
   PARCALAR.forEach((p, i) => canta.style.setProperty(p.degisken, RENKLER[secim[i]]));
-  // Krem şapkada beyaz benekler görünmez, kırmızıya döner
-  canta.style.setProperty('--dots', secim[0] === 'krem' ? RENKLER['kırmızı'] : '#FFFFFF');
+  // Açık renkli şapkada beyaz benekler görünmez, kırmızıya döner
+  canta.style.setProperty('--dots', ['krem', 'sarı'].includes(secim[0]) ? RENKLER['kırmızı'] : '#FFFFFF');
   notAlani.textContent = notMetni();
   kopyala.textContent = 'Notu kopyala';
 }
@@ -41,7 +43,7 @@ PARCALAR.forEach((parca, i) => {
 
   const kutu = document.createElement('div');
   kutu.className = 'swatches';
-  parca.renkler.forEach((renk) => {
+  Object.keys(RENKLER).forEach((renk) => {
     const dugme = document.createElement('button');
     dugme.type = 'button';
     dugme.className = 'swatch';
