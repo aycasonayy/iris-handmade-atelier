@@ -9,3 +9,4 @@
 - Mantar ev çizimi `index.html` içindeki `#mantar-ev` sembolüdür, renkleri CSS değişkenlerinden alır.
 - "Haber ver" formu hiçbir yere veri göndermez. E-posta servisi ve aydınlatma metni hazır olmadan açma.
 - Yapılacaklar listesi `README.md` dosyasındadır.
+- `css/style.css` veya `js/main.js` değişince HTML dosyalarındaki `?v=` sayısını artır, yoksa telefonlar eski dosyayı gösterebilir.
